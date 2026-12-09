@@ -8,7 +8,7 @@
 <img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20visionOS-62626a?labelColor=232227">
 <img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138?labelColor=232227&logo=swift&logoColor=white">
 <img alt="Go" src="https://img.shields.io/badge/go-1.26-00ADD8?labelColor=232227&logo=go&logoColor=white">
-<img alt="License" src="https://img.shields.io/badge/license-not%20declared%20yet-62626a?labelColor=232227">
+<img alt="License" src="https://img.shields.io/badge/license-GPL--2.0--or--later-62626a?labelColor=232227">
 </p>
 
 <p align="center">
@@ -81,12 +81,12 @@ The documents in `docs/` are in Brazilian Portuguese.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> License
 
-No license file yet. The license of this repository is not declared.
+IPA is free software, under the [GNU General Public License, version 2](LICENSE) or, at your option, any later version.
 
 - **Unofficial.** IPA is a personal project. It is not affiliated with, endorsed by or sponsored by Apple. Apple, App Store and Apple ID are trademarks of Apple Inc.
-- **ipatool.** The store engine wraps [ipatool](https://github.com/majd/ipatool) by Majd Alfhaily, which the repository records as MIT.
-- **Unicorn.** The engine includes the Unicorn emulator, which the repository records as GPLv2.
-- **DLiPA.** IPA is a rebuild of [DLiPA](https://github.com/AhmedBafkir/DLiPA) by Ahmed Bafkir, and this repository is a GitHub fork of it. DLiPA's screenshots are kept in `docs/reference/` as a reference.
+- **ipatool.** The store engine wraps [ipatool](https://github.com/majd/ipatool) by Majd Alfhaily, under the MIT license.
+- **Unicorn.** The engine links the [Unicorn](https://github.com/unicorn-engine/unicorn) emulator, under the GPLv2. A build that includes it is distributed under the GPLv2, with its source in this repository.
+- **DLiPA.** IPA is a rebuild of [DLiPA](https://github.com/AhmedBafkir/DLiPA) by Ahmed Bafkir, and this repository is a GitHub fork of it. DLiPA has no license, so its README and images on `main` and its screenshots in `docs/reference/` stay Ahmed Bafkir's and are not covered by this license.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/footer-dark.svg">
