@@ -2,18 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>IPAAppStoreID</key>
-	<string></string>
-	<key>IPAHelpURL</key>
-	<string>https://github.com/byescaleira/ipa</string>
-	<key>IPAPrivacyURL</key>
-	<string></string>
-	<key>IPASupportEmail</key>
-	<string></string>
-	<key>IPATermsURL</key>
-	<string></string>
-	<key>IPAWebsiteURL</key>
-	<string>https://github.com/byescaleira/ipa</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -25,8 +13,22 @@
 			</array>
 		</dict>
 	</array>
-	<key>LSSupportsOpeningDocumentsInPlace</key>
-	<true/>
+	<key>IPAAppStoreID</key>
+	<string></string>
+	<key>IPAHelpURL</key>
+	<string>https://github.com/byescaleira/ipa</string>
+	<key>IPAPrivacyURL</key>
+	<string>https://byescaleira.github.io/apps/privacy/</string>
+	<key>IPAServerHost</key>
+	<string>$(IPA_SERVER_HOST)</string>
+	<key>IPAServerToken</key>
+	<string>$(IPA_SERVER_TOKEN)</string>
+	<key>IPASupportEmail</key>
+	<string></string>
+	<key>IPATermsURL</key>
+	<string></string>
+	<key>IPAWebsiteURL</key>
+	<string>https://github.com/byescaleira/ipa</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 </dict>
