@@ -9,7 +9,7 @@ Referências: [Distribute with AltStore PAL](https://faq.altstore.io/developers/
 | # | Passo | Quem | Estado |
 | --- | --- | --- | --- |
 | 1 | Aceitar o *Alternative Terms Addendum* em App Store Connect › Business › Agreements | usuário (Account Holder) | — |
-| 2 | Pegar o **Developer ID** em App Store Connect › nome no canto › Edit Profile (é um UUID, não o Team ID `Q7QLR2PH2X`) | usuário | feito |
+| 2 | Pegar o **Developer ID** em App Store Connect › nome no canto › Edit Profile (é um UUID, não o Team ID) | usuário | feito |
 | 3 | `POST https://api.altstore.io/register` com o Developer ID e o e-mail; devolve um token | Claude, com o Developer ID | feito em 16/10/2026 (token vale 24 h) |
 | 4 | App Store Connect › Users and Access › Integrations › Marketplace › `+`: colar o token, escolher o IPA, "Yes, send notifications" | usuário | feito |
 | 5 | Criar o app em App Store Connect › Apps › `+` › New App (dados abaixo) | usuário | feito |
