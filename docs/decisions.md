@@ -15,7 +15,7 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 
 ## 15/10/2026: reconstrução do DLiPA sobre o ipatool
 
-- **O fork vira um app novo no padrão do apple-sdd, por decisão do usuário.** O repositório do DLiPA só tem README e capturas (o código nunca foi publicado; só o `.ipa` nas Releases). As capturas foram para `docs/reference/` como referência do que o app fazia.
+- **O fork vira um app novo no padrão do apple-sdd, por decisão do usuário.** O repositório do DLiPA só tem README e capturas (o código nunca foi publicado; só o `.ipa` nas Releases). As capturas foram para `docs/reference/` como referência do que o app fazia; saíram em 2026-12-09, porque o DLiPA não tem licença. Elas seguem no repositório do DLiPA e na `main` herdada (`images/`).
 - **Nome `IPA`, pacote `IPAKit`, bundle `com.byescaleira.ipa`, iOS, macOS e visionOS, por decisão do usuário.** As funções geradas pelo template seguem o camelCase de sigla (`.ipaSettings`, `.ipaWindow`), não `.iPASettings`.
 - **Distribuição por sideload, sem assinatura nem loja, por decisão do usuário.** O app usa APIs privadas da App Store e não passaria na revisão; StoreKit, paywall e App Store Connect ficam fora.
 - **Motor do ipatool embutido como biblioteca, por decisão do usuário.** Desde 28/08/2026 (ipatool 2.4.0) o login exige assinatura SAP e o download exige `kbsync`; o ipatool resolve emulando o `storeagent` do macOS com o Unicorn, que precisa de JIT. Embutir o ipatool (Go `c-archive`) mantém o app em dia com as correções dele, em vez de reescrever cerca de 5 mil linhas de emulação. No Mac funciona com `allow-jit`; no iPhone, iPad e visionOS, só com JIT ativado por fora, e o app explica isso num guia.
