@@ -2,7 +2,7 @@
 
 Spec do produto do IPA: buscar apps da App Store em qualquer loja, entrar com Apple IDs, listar versões antigas, obter licença de apps grátis e baixar o `.ipa` para compartilhar ou instalar. A arquitetura está em [architecture.md](architecture.md); as decisões que levaram a esta forma, em [decisions.md](decisions.md); o que falta, em [backlog.md](backlog.md).
 
-O IPA é a reconstrução do [DLiPA](https://github.com/AhmedBafkir/DLiPA) (o fork só tinha README e capturas, guardadas em `docs/reference/`) sobre o protocolo do [ipatool](https://github.com/majd/ipatool).
+O IPA é a reconstrução do [DLiPA](https://github.com/AhmedBafkir/DLiPA) (o fork só tinha README e capturas, que ficam no repositório do DLiPA e na `main` herdada, em `images/`) sobre o protocolo do [ipatool](https://github.com/majd/ipatool).
 
 ## Princípios
 
