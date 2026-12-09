@@ -25,7 +25,9 @@ struct StoreSettingsModelTests {
         email: "bruno@example.com", name: "Bruno", storefront: .unitedStates,
         directoryServicesID: "2")
 
-    private func fixture(availability: EngineAvailability = .ready) throws -> Fixture {
+    private func fixture(
+        availability: EngineAvailability = .ready
+    ) throws -> Fixture {
         let defaults = try #require(UserDefaults(suiteName: "StoreSettings.\(UUID().uuidString)"))
         let vault = TestVault(accounts: [ana, bruno])
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)

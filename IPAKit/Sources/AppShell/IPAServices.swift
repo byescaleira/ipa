@@ -1,6 +1,7 @@
 import Foundation
 import IPAData
 import IPADomain
+import IPAEngine
 import IPAMock
 import Observation
 
@@ -14,15 +15,27 @@ public final class IPAServices {
     private init() {
         let vault = KeychainAccountVault()
         store = StoreServices(
-            catalog: ITunesCatalog(), engine: Self.engine(vault: vault), vault: vault,
+            catalog: ITunesCatalog(),
+            engine: Self.engine(vault: vault), vault: vault,
             folder: .documents)
     }
 
     private static func engine(vault: any AccountVault) -> any StoreEngine {
-        #if DEBUG
-            SimulatedStoreEngine(vault: vault)
+        if let config = ServerConfig.bundled {
+            return RemoteStoreEngine(config: config, vault: vault)
+        }
+        #if os(iOS)
+            return isSimulator ? SimulatedStoreEngine(vault: vault) : IPAToolEngine(vault: vault)
         #else
-            UnavailableStoreEngine()
+            return UnavailableStoreEngine()
+        #endif
+    }
+
+    private static var isSimulator: Bool {
+        #if targetEnvironment(simulator)
+            true
+        #else
+            false
         #endif
     }
 
