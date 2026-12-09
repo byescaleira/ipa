@@ -86,7 +86,7 @@ IPA is free software, under the [GNU General Public License, version 2](LICENSE)
 - **Unofficial.** IPA is a personal project. It is not affiliated with, endorsed by or sponsored by Apple. Apple, App Store and Apple ID are trademarks of Apple Inc.
 - **ipatool.** The store engine wraps [ipatool](https://github.com/majd/ipatool) by Majd Alfhaily, under the MIT license.
 - **Unicorn.** The engine links the [Unicorn](https://github.com/unicorn-engine/unicorn) emulator, under the GPLv2. A build that includes it is distributed under the GPLv2, with its source in this repository.
-- **DLiPA.** IPA is a rebuild of [DLiPA](https://github.com/AhmedBafkir/DLiPA) by Ahmed Bafkir, and this repository is a GitHub fork of it. DLiPA has no license, so its README and images on `main` and its screenshots in `docs/reference/` stay Ahmed Bafkir's and are not covered by this license.
+- **DLiPA.** IPA is a rebuild of [DLiPA](https://github.com/AhmedBafkir/DLiPA) by Ahmed Bafkir, and this repository is a GitHub fork of it. DLiPA has no license, so its README and images on `main` stay Ahmed Bafkir's and are not covered by this license.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/footer-dark.svg">
