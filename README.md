@@ -1,28 +1,59 @@
-# IPA
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/header-dark.svg">
+  <img src="docs/readme/header-light.svg" alt="IPA. Search any App Store, download free apps as .ipa" width="100%">
+</picture>
 
-App para iPhone, iPad, Mac e Apple Vision que busca apps da App Store em qualquer loja, entra com o seu Apple ID, lista versões antigas, obtém a licença de apps grátis e baixa o `.ipa` para compartilhar ou instalar por sideload.
+<p align="center">
+<a href="https://github.com/byescaleira/ipa/tags"><img alt="Version" src="https://img.shields.io/github/v/tag/byescaleira/ipa?label=version&color=62626a&labelColor=232227"></a>
+<img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20visionOS-62626a?labelColor=232227">
+<img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138?labelColor=232227&logo=swift&logoColor=white">
+<img alt="Go" src="https://img.shields.io/badge/go-1.26-00ADD8?labelColor=232227&logo=go&logoColor=white">
+<img alt="License" src="https://img.shields.io/badge/license-not%20declared%20yet-62626a?labelColor=232227">
+</p>
 
-É a reconstrução do [DLiPA](https://github.com/AhmedBafkir/DLiPA), de Ahmed Bafkir, sobre o protocolo do [ipatool](https://github.com/majd/ipatool), de Majd Alfhaily. Busca e detalhes usam a API pública do iTunes; login, versões e download usam o motor do ipatool embutido no app.
+<p align="center">
+IPA searches any App Store country and downloads the .ipa of free apps with your own Apple ID.<br>
+An unofficial personal project, built on ipatool and not affiliated with Apple.
+</p>
 
-- [Loja: produto e etapas](docs/store.md)
-- [Arquitetura](docs/architecture.md)
-- [Design system](docs/design-system.md)
-- [Decisões](docs/decisions.md)
-- [Backlog](docs/backlog.md)
+<p align="center">
+<a href="#-status">Status</a> · <a href="#-features">Features</a> · <a href="#-getting-started">Getting started</a> · <a href="#-documentation">Documentation</a> · <a href="#-license">License</a>
+</p>
 
-## Limites
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Status
 
-- Só apps grátis podem ser obtidos; app pago mostra o preço.
-- O motor do ipatool precisa de JIT. No Mac funciona direto; no iPhone, iPad e Apple Vision sem jailbreak, só com JIT ativado por fora (por exemplo, StikDebug).
-- O app usa APIs privadas da App Store e é distribuído por sideload, não pela App Store.
+Under construction. Not on the App Store: the app uses private App Store interfaces and is meant for sideloading.
 
-## Instalar
+| | |
+| --- | --- |
+| Version | 1.0 (build 2) in the project. One GitHub release, [v1.0-1](https://github.com/byescaleira/ipa/releases/tag/v1.0-1) from 2026-10-16, is an unsigned build with search and app details only |
+| Platforms | iOS, iPadOS, macOS and visionOS 27 |
+| Built with | Swift 6, SwiftUI, SwiftData, Lottie, and a Go store engine that wraps ipatool |
+| Store engine | Sign-in, versions and downloads go through ipatool. A build with a server configured uses that server. Without one, the iPhone and iPad run the engine inside the app, which needs JIT; the Mac and Apple Vision have no engine yet |
+| Made for | Developers and testers who want an app's details, identifiers and older versions |
 
-Adicione o source `https://byescaleira.github.io/apps/source.json` no AltStore ou no SideStore. Para publicar uma versão: `scripts/release.sh --publish --notes "<novidades>"`.
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Screenshots
 
-## Começando
+<p align="center">
+<img src="docs/store/captures/en-US/app.png" alt="App details for Pages, with version, minimum iOS, size, price and identifiers" width="220">
+<img src="docs/store/captures/en-US/storefront.png" alt="The storefront list, with the account's store at the top" width="220">
+<img src="docs/store/captures/en-US/guides.png" alt="The guides: Meet IPA, Turn On JIT, Install an IPA and Privacy" width="220">
+</p>
 
-Abra `IPA.xcworkspace` no Xcode 27 e use o scheme `Production` para o app ou `IPAKitTests` para os testes.
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Features
+
+- **Search any store.** Search by name, bundle ID, App Store link or app ID, in any of 134 storefronts. Search and details use Apple's public iTunes Search API and work without an account.
+- **Details you can copy.** Version, minimum OS, size and price, plus the bundle ID, app ID and link, each one copied with a tap.
+- **Older versions.** The app lists an app's version IDs with the readable version and date, and downloads by version ID.
+- **Free apps only.** IPA gets a license only for free apps. A paid app shows its price, with no download button.
+- **Downloads per account.** Packages go to `Downloads/<account>` in the app's Documents folder, visible in the Files app, ready to share. Passwords and tokens stay in the Keychain.
+- **Ten languages.** English, Brazilian Portuguese, Spanish, German, French, Italian, Japanese, Korean, Simplified Chinese and Russian.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Getting started
+
+1. Open `IPA.xcworkspace` in Xcode 27.
+2. Run the `Production` scheme for the app, or `IPAKitTests` for the package tests.
+3. Before a commit, run the checks:
 
 ```sh
 scripts/format.sh
@@ -32,4 +63,34 @@ scripts/strings.sh
 scripts/test.sh
 ```
 
-Os dados ficam só neste aparelho: downloads em `Documents/Downloads/<conta>/` (visíveis no app Arquivos), registros no SwiftData e contas no Keychain.
+To use the server engine, build it with `scripts/server.sh` (or `scripts/server.sh --docker`), then copy `IPA/Server.xcconfig.example` to `IPA/Server.xcconfig` with your server's address and token. The Apple ID e-mail, password and code travel to that server, so use only a server of your own, over HTTPS. Details in [docs/server.md](docs/server.md).
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Documentation
+
+| Document | What it holds |
+| --- | --- |
+| [Product](docs/store.md) | Search, accounts, downloads, the screens and the stages |
+| [Architecture](docs/architecture.md) | The targets and how they depend on each other |
+| [Server engine](docs/server.md) | The HTTP engine, its API, settings and deploy |
+| [Decisions](docs/decisions.md) | What was decided and why, in order |
+| [Backlog](docs/backlog.md) | What is left, by priority |
+| [Roadmap](docs/roadmap.md) | The phases |
+| [All documents](docs/README.md) | The full index |
+
+The documents in `docs/` are in Brazilian Portuguese.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> License
+
+No license file yet. The license of this repository is not declared.
+
+- **Unofficial.** IPA is a personal project. It is not affiliated with, endorsed by or sponsored by Apple. Apple, App Store and Apple ID are trademarks of Apple Inc.
+- **ipatool.** The store engine wraps [ipatool](https://github.com/majd/ipatool) by Majd Alfhaily, which the repository records as MIT.
+- **Unicorn.** The engine includes the Unicorn emulator, which the repository records as GPLv2.
+- **DLiPA.** IPA is a rebuild of [DLiPA](https://github.com/AhmedBafkir/DLiPA) by Ahmed Bafkir, and this repository is a GitHub fork of it. DLiPA's screenshots are kept in `docs/reference/` as a reference.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/footer-dark.svg">
+  <img src="docs/readme/footer-light.svg" alt="byescaleira" width="100%">
+</picture>
+
+<p align="center"><sub>Part of <a href="https://byescaleira.com">byescaleira</a></sub></p>
