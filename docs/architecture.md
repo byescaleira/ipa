@@ -1,8 +1,8 @@
-# Arquitetura
+# Architecture
 
-O IPA segue a arquitetura padrão dos apps do Rafael (skill `apple-sdd`, `references/architecture.md`): um projeto Xcode fino que abre o banco e entrega a janela ao pacote `IPAKit`, com um target por feature. As features não se importam; navegam pedindo uma `Route` ao `AppShell`. Models `@MainActor @Observable` chegam às telas pelo `Environment`.
+IPA follows the standard architecture of Rafael's apps (skill `apple-sdd`, `references/architecture.md`): a thin Xcode project that opens the database and hands the window to the `IPAKit` package, with one target per feature. Features do not import each other; they navigate by asking `AppShell` for a `Route`. `@MainActor @Observable` models reach the screens through the `Environment`.
 
-## Repositório
+## Repository
 
 ```text
 ipa/
@@ -18,34 +18,34 @@ ipa/
 
 ## Targets
 
-| Target | Responsabilidade | Depende de |
+| Target | Responsibility | Depends on |
 | --- | --- | --- |
-| `IPADomain` | Entidades (`StoreApp`, `Account`, `AppVersion`, `DownloadRecord`), valores (`Storefront` e a tabela das 134 lojas, `DeviceIdentity`, `DownloadProgress`, `EngineAvailability`), regras (`AppQuery`, `PackageName`), protocolos (`StoreCatalog`, `StoreEngine`, `AccountVault`, `DownloadRepository`), `StoreServices`, `DownloadFolder`, `IPAError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
-| `IPAData` | `ITunesCatalog` (busca e lookup na API pública do iTunes), `KeychainAccountVault` (contas e identidade do aparelho no Keychain), `IPADatabase` (SwiftData local, sem CloudKit), `IPAStore` (`@ModelActor`), `DownloadEntity`, schema versionado, `SwiftDataDownloadRepository` | Domain |
-| `IPAMock` | `SimulatedStoreEngine` (motor sem rede: código de dois fatores para e-mails com `2fa`, versões e download falsos), `InMemoryAccountVault`, `SampleCatalog`, `SampleApps` | Domain |
-| `IPADesignSystem` | Tokens, estilos, modifiers, layouts e componentes sem regra de negócio | nada |
-| `IPAResource` | Prévia do ícone e animações Lottie embutidas (`IPAResourceAnimation`) | nada |
-| `FeatureCore` | `AppArtwork` (`Icons/`), textos de exibição da loja (`Display/`), `AccountAvatar` e `AccountMenu` (`Accounts/`), `SessionModel` (repositórios, `StoreServices`, estado do motor), `StorePreferences` (loja e resultados por busca), `AccountsModel` (contas e a ativa), `DownloadCenter` (fila, progresso, licença de app grátis, registros e arquivos), navegação (`Route`, `AppSection`, `IPANavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `errorAlert`, cores retrô, `IPAAnimationView` | Domain, DesignSystem, Resource, Lottie |
-| `FeatureSearch` | Busca, lojas (`StorefrontScreen`), detalhe do app e versões (`AppModel`, `AppScreen`) | Domain, DesignSystem, FeatureCore |
-| `FeatureLibrary` | Downloads: em andamento e por conta (`LibraryModel`, `LibraryScreen`) | Domain, DesignSystem, FeatureCore |
-| `FeatureAccounts` | Contas e entrada com código de dois fatores (`SignInModel`, `AccountsScreen`, `SignInScreen`) | Domain, DesignSystem, FeatureCore |
-| `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
-| `FeatureSettings` | Ajustes: busca, identidade do aparelho, dados, Aparência, Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
-| `AppShell` | `IPAWindow` (cria os models da janela), `MainScreen` (quatro abas), `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `IPAServices` (banco e `StoreServices` do processo) | todas as features, Data, Mock |
+| `IPADomain` | Entities (`StoreApp`, `Account`, `AppVersion`, `DownloadRecord`), values (`Storefront` and the table of the 134 storefronts, `DeviceIdentity`, `DownloadProgress`, `EngineAvailability`), rules (`AppQuery`, `PackageName`), protocols (`StoreCatalog`, `StoreEngine`, `AccountVault`, `DownloadRepository`), `StoreServices`, `DownloadFolder`, `IPAError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nothing |
+| `IPAData` | `ITunesCatalog` (search and lookup on the public iTunes API), `KeychainAccountVault` (accounts and device identity in the Keychain), `IPADatabase` (local SwiftData, no CloudKit), `IPAStore` (`@ModelActor`), `DownloadEntity`, versioned schema, `SwiftDataDownloadRepository` | Domain |
+| `IPAMock` | `SimulatedStoreEngine` (engine without network: two-factor code for e-mails with `2fa`, fake versions and download), `InMemoryAccountVault`, `SampleCatalog`, `SampleApps` | Domain |
+| `IPADesignSystem` | Tokens, styles, modifiers, layouts and components without business rules | nothing |
+| `IPAResource` | Icon preview and embedded Lottie animations (`IPAResourceAnimation`) | nothing |
+| `FeatureCore` | `AppArtwork` (`Icons/`), store display texts (`Display/`), `AccountAvatar` and `AccountMenu` (`Accounts/`), `SessionModel` (repositories, `StoreServices`, engine state), `StorePreferences` (storefront and results per search), `AccountsModel` (accounts and the active one), `DownloadCenter` (queue, progress, free app license, records and files), navigation (`Route`, `AppSection`, `IPANavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guides (`Guide*`), `EmptyStateView`, `errorAlert`, retro colors, `IPAAnimationView` | Domain, DesignSystem, Resource, Lottie |
+| `FeatureSearch` | Search, storefronts (`StorefrontScreen`), app detail and versions (`AppModel`, `AppScreen`) | Domain, DesignSystem, FeatureCore |
+| `FeatureLibrary` | Downloads: in progress and per account (`LibraryModel`, `LibraryScreen`) | Domain, DesignSystem, FeatureCore |
+| `FeatureAccounts` | Accounts and sign-in with a two-factor code (`SignInModel`, `AccountsScreen`, `SignInScreen`) | Domain, DesignSystem, FeatureCore |
+| `FeatureGuides` | `GuideScreen` and the tutorial pages | Domain, DesignSystem, FeatureCore |
+| `FeatureSettings` | Settings: search, device identity, data, Appearance, Language, Guides, About, Developer (flags) | Domain, DesignSystem, Resource, FeatureCore |
+| `AppShell` | `IPAWindow` (creates the window's models), `MainScreen` (four tabs), `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `IPAServices` (database and `StoreServices` of the process) | all features, Data, Mock |
 
-A spec do produto (telas, motor, etapas) está em [store.md](store.md).
+The product spec (screens, engine, stages) is in [store.md](store.md).
 
 ## Links
 
-| Link | Abre |
+| Link | Opens |
 | --- | --- |
-| `ipa://search?q=<texto>` | Busca com o texto |
-| `ipa://apps/<id>` | Detalhe do app |
+| `ipa://search?q=<texto>` | Search with the text |
+| `ipa://apps/<id>` | App detail |
 | `ipa://downloads` | Downloads |
-| `ipa://accounts` | Contas |
-| `ipa://accounts/new` | Entrada de conta |
-| `ipa://settings` | Ajustes |
+| `ipa://accounts` | Accounts |
+| `ipa://accounts/new` | Account sign-in |
+| `ipa://settings` | Settings |
 
-## Receita: nova feature
+## Recipe: new feature
 
-Siga `references/architecture.md › Receita: adicionar uma feature` da skill `apple-sdd`: domínio, dados, target `Feature<Nome>` com model e telas, `Package.swift`, `Route`/`AppSection`, flag se não estiver pronta, testes e `TestableReference` no scheme `IPAKitTests`, textos nos 10 idiomas, `docs/decisions.md`.
+Follow `references/architecture.md › Receita: adicionar uma feature` from the `apple-sdd` skill: domain, data, `Feature<Nome>` target with model and screens, `Package.swift`, `Route`/`AppSection`, a flag if it is not ready, tests and `TestableReference` in the `IPAKitTests` scheme, texts in the 10 languages, `docs/decisions.md`.

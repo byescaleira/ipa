@@ -1,41 +1,41 @@
-# Distribuição pelo AltStore PAL
+# Distribution through AltStore PAL
 
-Roteiro para publicar o IPA notarizado no AltStore PAL (UE, Japão e Brasil). A decisão está em [decisions.md](decisions.md); o sideload sem assinatura (AltStore Classic e SideStore) continua no `source.json` do [byescaleira/apps](https://github.com/byescaleira/apps).
+Walkthrough to publish the notarized IPA on AltStore PAL (EU, Japan and Brazil). The decision is in [decisions.md](decisions.md); the unsigned sideload (AltStore Classic and SideStore) continues in the `source.json` of [byescaleira/apps](https://github.com/byescaleira/apps).
 
-Referências: [Distribute with AltStore PAL](https://faq.altstore.io/developers/distribute-with-altstore-pal), [REST API do AltStore](https://faq.altstore.io/developers/rest-api), [Submit for notarization (Apple)](https://developer.apple.com/help/app-store-connect/distributing-apps-in-the-european-union/submit-for-notarization).
+References: [Distribute with AltStore PAL](https://faq.altstore.io/developers/distribute-with-altstore-pal), [AltStore REST API](https://faq.altstore.io/developers/rest-api), [Submit for notarization (Apple)](https://developer.apple.com/help/app-store-connect/distributing-apps-in-the-european-union/submit-for-notarization).
 
-## Passos
+## Steps
 
-| # | Passo | Quem | Estado |
+| # | Step | Who | Status |
 | --- | --- | --- | --- |
-| 1 | Aceitar o *Alternative Terms Addendum* em App Store Connect › Business › Agreements | usuário (Account Holder) | — |
-| 2 | Pegar o **Developer ID** em App Store Connect › nome no canto › Edit Profile (é um UUID, não o Team ID) | usuário | feito |
-| 3 | `POST https://api.altstore.io/register` com o Developer ID e o e-mail; devolve um token | Claude, com o Developer ID | feito em 16/10/2026 (token vale 24 h) |
-| 4 | App Store Connect › Users and Access › Integrations › Marketplace › `+`: colar o token, escolher o IPA, "Yes, send notifications" | usuário | feito |
-| 5 | Criar o app em App Store Connect › Apps › `+` › New App (dados abaixo) | usuário | feito |
-| 6 | Xcode Cloud, workflow com Archive iOS (scheme **Production**, App Store Connect) na `feature/pal-notarization`, ambiente "Latest Release" (o upload local com o Xcode beta falha com o erro 90534) | usuário | build 1.0 (2) no TestFlight em 16/10/2026 (o 1.0 (1), com o Lottie cortado e sem a assinatura da Airbnb, voltou como Invalid Binary) |
-| 7 | Na página do app: preencher os metadados (abaixo), App Review › Review Type › **Notarization**, escolher o build 1.0 (2) e enviar | usuário | reenviado em 16/10/2026 com o build 2 (Waiting for Review), com as artes de `docs/store` |
-| 8 | Depois da aprovação (o artigo citou cerca de 30 h): pegar o **ADP ID** do build e o **Apple ID** do app (App Information) | usuário | — |
-| 9 | Criar a campanha no Patreon em **BRL** com um tier de **R$ 24,90/mês** para o IPA; passar a URL da campanha e o ID do tier | usuário | — |
-| 10 | `POST https://api.altstore.io/adps` com o ADP ID, `GET …/adps/<id>` até ter o pacote e baixar sem alterar nenhum arquivo (`manifest.json`, `signature` e os `.ipa`) | Claude | — |
-| 11 | Anexar os arquivos do pacote a um post do Patreon visível só para o tier do IPA e publicar; a URL do post vira o `downloadURL` | usuário | — |
-| 12 | Criar `pal.json` (source separado do `source.json`) com `marketplaceID`, `patreonURL` e, no app, `patreon: { pledge: 24.90, currency: "BRL", tiers: [<ID>] }` | Claude | — |
-| 13 | Adicionar `https://byescaleira.github.io/apps/pal.json` no AltStore PAL | usuário | — |
+| 1 | Accept the *Alternative Terms Addendum* in App Store Connect › Business › Agreements | user (Account Holder) | — |
+| 2 | Get the **Developer ID** in App Store Connect › name in the corner › Edit Profile (it is a UUID, not the Team ID) | user | done |
+| 3 | `POST https://api.altstore.io/register` with the Developer ID and the e-mail; returns a token | Claude, with the Developer ID | done on 2026-10-16 (token valid for 24 h) |
+| 4 | App Store Connect › Users and Access › Integrations › Marketplace › `+`: paste the token, choose IPA, "Yes, send notifications" | user | done |
+| 5 | Create the app in App Store Connect › Apps › `+` › New App (data below) | user | done |
+| 6 | Xcode Cloud, workflow with iOS Archive (scheme **Production**, App Store Connect) on `feature/pal-notarization`, "Latest Release" environment (the local upload with the Xcode beta fails with error 90534) | user | build 1.0 (2) on TestFlight on 2026-10-16 (1.0 (1), with the cut Lottie and without Airbnb's signature, came back as Invalid Binary) |
+| 7 | On the app page: fill in the metadata (below), App Review › Review Type › **Notarization**, choose build 1.0 (2) and submit | user | resubmitted on 2026-10-16 with build 2 (Waiting for Review), with the artwork from `docs/store` |
+| 8 | After approval (the article mentioned about 30 h): get the build's **ADP ID** and the app's **Apple ID** (App Information) | user | — |
+| 9 | Create the Patreon campaign in **BRL** with a tier of **R$ 24.90/month** for IPA; pass on the campaign URL and the tier ID | user | — |
+| 10 | `POST https://api.altstore.io/adps` with the ADP ID, `GET …/adps/<id>` until the package is ready, and download it without altering any file (`manifest.json`, `signature` and the `.ipa` files) | Claude | — |
+| 11 | Attach the package files to a Patreon post visible only to the IPA tier and publish it; the post URL becomes the `downloadURL` | user | — |
+| 12 | Create `pal.json` (a source separate from `source.json`) with `marketplaceID`, `patreonURL` and, in the app, `patreon: { pledge: 24.90, currency: "BRL", tiers: [<ID>] }` | Claude | — |
+| 13 | Add `https://byescaleira.github.io/apps/pal.json` in AltStore PAL | user | — |
 
-## Dados do app (passo 5)
+## App data (step 5)
 
-| Campo | Valor |
+| Field | Value |
 | --- | --- |
 | Platforms | iOS |
 | Name | IPA byescaleira |
 | Primary Language | English (U.S.) |
-| Bundle ID | `com.byescaleira.ipa` (criado pelo Xcode na primeira assinatura, ou em Certificates, Identifiers & Profiles) |
+| Bundle ID | `com.byescaleira.ipa` (created by Xcode on the first signing, or in Certificates, Identifiers & Profiles) |
 | SKU | `com.byescaleira.ipa` |
 | User Access | Full Access |
 
-## Metadados (passo 7)
+## Metadata (step 7)
 
-**Subtitle** (até 30 caracteres)
+**Subtitle** (up to 30 characters)
 
 ```text
 Search apps in any App Store
@@ -68,26 +68,26 @@ IPA is a rebuild of DLiPA by Ahmed Bafkir, built on the ideas of ipatool by Majd
 ipa,app store,bundle id,app id,storefront,versions,sideload,altstore,developer,search
 ```
 
-| Campo | Valor |
+| Field | Value |
 | --- | --- |
 | Support URL | `https://github.com/byescaleira/ipa/issues` |
 | Marketing URL | `https://byescaleira.github.io/apps/` |
 | Privacy Policy URL | `https://byescaleira.github.io/apps/privacy/` |
-| Category | Utilities (secundária: Developer Tools) |
+| Category | Utilities (secondary: Developer Tools) |
 | Copyright | `2026 Rafael Escaleira` |
-| Age Rating | todas as respostas "None" / "No" |
+| Age Rating | all answers "None" / "No" |
 | App Privacy | Data Not Collected |
 | Price | Free |
 | Review Type | Notarization |
 
-**Screenshots:** se o App Store Connect pedir, gero o conjunto de 6,9" no simulador do iPhone 17 Pro Max (1320 × 2868). As capturas de `docs/screenshots/` são de 6,3".
+**Screenshots:** if App Store Connect asks for them, I generate the 6.9" set in the iPhone 17 Pro Max simulator (1320 × 2868). The captures in `docs/screenshots/` are 6.3".
 
-## Observações
+## Notes
 
-- O build notarizado usa o `UnavailableStoreEngine` (Release): busca e detalhes funcionam; login e download dizem que o motor ainda não está disponível. A descrição acima fala só do que o build faz (regra 2 do AltStore PAL: os metadados precisam refletir o app); quando o motor chegar, a descrição ganha contas e downloads.
-- O source do PAL é separado (`pal.json`): o AltStore recusa misturar apps notarizados e de sideload no mesmo source.
-- Cada versão nova: subir `CURRENT_PROJECT_VERSION` (e `MARKETING_VERSION` quando mudar), enviar, notarizar, processar o ADP e acrescentar a versão no `pal.json`.
-- Cobrança: no AltStore PAL não existe preço avulso; o app é liberado para apoiadores do Patreon e o valor mínimo aparece como preço mensal. O AltStore não cobra comissão; o Patreon cobra a dele e a Apple, a Core Technology Commission de 5% sobre vendas digitais. O preço no App Store Connect fica grátis, porque só vale para a App Store.
-- Quem deixa de apoiar perde atualizações e o app expira em 7 dias.
-- O sideload sem assinatura (`source.json`) continua grátis.
-- Digital Services Act: o App Store Connect marca a conta como "non-trader". Vender para a UE tende a exigir status de trader (nome, endereço, telefone e e-mail públicos); fica pendente, por decisão do usuário.
+- The notarized build uses `UnavailableStoreEngine` (Release): search and details work; login and download say that the engine is not available yet. The description above talks only about what the build does (AltStore PAL rule 2: the metadata must reflect the app); when the engine arrives, the description gains accounts and downloads.
+- The PAL source is separate (`pal.json`): AltStore refuses to mix notarized and sideload apps in the same source.
+- Each new version: bump `CURRENT_PROJECT_VERSION` (and `MARKETING_VERSION` when it changes), submit, notarize, process the ADP and add the version to `pal.json`.
+- Billing: on AltStore PAL there is no one-off price; the app is unlocked for Patreon supporters and the minimum amount appears as a monthly price. AltStore charges no commission; Patreon charges its own and Apple charges the Core Technology Commission of 5% on digital sales. The price in App Store Connect stays free, because it only applies to the App Store.
+- Whoever stops supporting loses updates and the app expires in 7 days.
+- The unsigned sideload (`source.json`) stays free.
+- Digital Services Act: App Store Connect marks the account as "non-trader". Selling to the EU tends to require trader status (public name, address, phone and e-mail); this stays pending, by the user's decision.
