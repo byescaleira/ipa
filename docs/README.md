@@ -1,6 +1,6 @@
 # Documents
 
-The index of the documents in this repository. The project overview is in the [README](../README.md). The documents below are in Brazilian Portuguese.
+The index of the documents in this repository. The project overview is in the [README](../README.md).
 
 ## Product and code
 

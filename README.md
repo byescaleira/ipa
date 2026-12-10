@@ -77,8 +77,6 @@ To use the server engine, build it with `scripts/server.sh` (or `scripts/server.
 | [Roadmap](docs/roadmap.md) | The phases |
 | [All documents](docs/README.md) | The full index |
 
-The documents in `docs/` are in Brazilian Portuguese.
-
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> License
 
 IPA is free software, under the [GNU General Public License, version 2](LICENSE) or, at your option, any later version.

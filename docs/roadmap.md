@@ -1,15 +1,15 @@
 # Roadmap
 
-O que o IPA vai ganhar, por fase. A spec do produto está em [store.md](store.md); os pré-requisitos técnicos ficam no [backlog.md](backlog.md).
+What IPA will gain, by phase. The product spec is in [store.md](store.md); the technical prerequisites are in [backlog.md](backlog.md).
 
-## Fase 0: base (pronta)
+## Phase 0: base (done)
 
-- Estrutura por feature, design system, Ajustes (Aparência, Idioma, Guias, Sobre), guias com Lottie, flags, deep links, dez idiomas, lint, scripts e CI.
+- Structure by feature, design system, Settings (Appearance, Language, Guides, About), guides with Lottie, flags, deep links, ten languages, lint, scripts and CI.
 
-## Fase 1: reconstrução do DLiPA
+## Phase 1: rebuilding DLiPA
 
-- Busca em qualquer loja, contas com Apple ID, versões antigas, licença de apps grátis e download do `.ipa`, com o motor do ipatool embutido. Etapas em [store.md](store.md#etapas).
+- Search in any storefront, accounts with Apple ID, old versions, license for free apps and download of the `.ipa`, with the ipatool engine embedded. Stages in [store.md](store.md#stages).
 
-## Depois
+## Later
 
-- Instalar no aparelho, motor no visionOS, Mac como motor do iPhone, compras da conta.
+- Install on the device, engine on visionOS, Mac as the iPhone's engine, account purchases.
