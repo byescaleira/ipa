@@ -1,36 +1,36 @@
 # Backlog
 
-O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisões fica em [decisions.md](decisions.md). O plano em etapas está em [store.md](store.md).
+What is missing, by priority. Completed items leave this list; the reason for the decisions stays in [decisions.md](decisions.md). The staged plan is in [store.md](store.md).
 
-## Antes de distribuir
+## Before distributing
 
-- **[P1] Ícone próprio.** Trocar `IPAIcon.icon` pelo ícone do app e rodar `scripts/icons.sh`.
-- **[P2] App do Mac para distribuição.** O `.app` do Mac assinado com Developer ID e `allow-jit`, quando o motor existir.
-- **[P2] Release automático.** Rodar o `scripts/release.sh` num workflow do GitHub Actions por tag, quando houver runner com o Xcode 27.
+- **[P1] Own icon.** Replace `IPAIcon.icon` with the app's icon and run `scripts/icons.sh`.
+- **[P2] Mac app for distribution.** The Mac `.app` signed with Developer ID and `allow-jit`, when the engine exists.
+- **[P2] Automatic release.** Run `scripts/release.sh` in a GitHub Actions workflow per tag, when there is a runner with Xcode 27.
 
-## Produto
+## Product
 
-- **[P1] Instalar no aparelho.** O DLiPA instalava pelo `itms-services`, que exige um servidor HTTPS local com certificado válido; estudar antes de prometer.
-- **[P2] Motor no visionOS.** Go não gera binário para visionOS; avaliar reetiquetar os objetos do slice de iOS ou usar o Mac como motor remoto.
-- **[P2] Mac como motor do iPhone.** Sem JIT, o iPhone poderia pedir ao Mac que entre e baixe e receber o `.ipa` pela rede local.
-- **[P2] Download em segundo plano.** Hoje o download roda numa `Task` do `DownloadCenter` e para quando o sistema suspende o app; o rodapé de In Progress pede para manter o IPA aberto. Com o motor real (2.1), avaliar `URLSession` em segundo plano para o arquivo e uma Live Activity com a barra.
-- **[P3] Miniatura do tema igual ao herói de Downloads.** O herói ficou "ON THIS DEVICE" · "5 packages" · "412.5 MB used"; a `ThemePreview` (etapa 2.4) ainda mostra "Packages on this device" e "5".
+- **[P1] Install on the device.** DLiPA installed through `itms-services`, which requires a local HTTPS server with a valid certificate; study it before promising.
+- **[P2] Engine on visionOS.** Go does not produce a binary for visionOS; evaluate relabeling the objects of the iOS slice or using the Mac as a remote engine.
+- **[P2] Mac as the iPhone's engine.** Without JIT, the iPhone could ask the Mac to sign in and download and receive the `.ipa` over the local network.
+- **[P2] Background download.** Today the download runs in a `Task` of `DownloadCenter` and stops when the system suspends the app; the In Progress footer asks to keep IPA open. With the real engine (2.1), evaluate a background `URLSession` for the file and a Live Activity with the bar.
+- **[P3] Theme thumbnail equal to the Downloads hero.** The hero became "ON THIS DEVICE" · "5 packages" · "412.5 MB used"; the `ThemePreview` (stage 2.4) still shows "Packages on this device" and "5".
 
-- **[P2] Progresso no hub de guias.** A receita do Cashly tem o cartão "x of y guides done" e "Next for you", que dependem de registrar a conclusão de cada guia; o IPA ainda não grava isso (sem eventos nem XP), então o hub mostra só as categorias.
+- **[P2] Progress in the guides hub.** The Cashly recipe has the "x of y guides done" and "Next for you" card, which depend on recording the completion of each guide; IPA does not save this yet (no events or XP), so the hub shows only the categories.
 
-- **[P2] Tamanho das versões antigas.** `AppVersion` não traz tamanho; a confirmação de uma versão mostra versão, data e ID. Quando o motor real devolver o tamanho (metadado do `ipa_version_metadata`), acrescentar a linha "Size".
-- **[P2] Ordem e lotes com o motor real.** A Busca ordena os IDs de versão do maior para o menor e pede o metadado em lotes de 10 das linhas visíveis; conferir com o `IPAToolEngine` (2.1) se o limite de pedidos da Apple aceita esse ritmo.
-- **[P3] Compras da conta.** O ipatool lista os apps já obtidos (`list-purchases`); dá uma seção "Purchased" por conta.
+- **[P2] Size of old versions.** `AppVersion` does not carry a size; the confirmation of a version shows version, date and ID. When the real engine returns the size (metadata from `ipa_version_metadata`), add the "Size" row.
+- **[P2] Order and batches with the real engine.** Search sorts the version IDs from largest to smallest and requests the metadata in batches of 10 of the visible rows; check with `IPAToolEngine` (2.1) whether Apple's request limit accepts this pace.
+- **[P3] Account purchases.** ipatool lists the apps already obtained (`list-purchases`); this gives a "Purchased" section per account.
 
-## Motor e revisão
+## Engine and review
 
-- **[P1] Motor real do ipatool (etapa 2.1).** A frente parou num bloqueio do classificador de segurança; por decisão do usuário, as telas seguem com o `SimulatedStoreEngine` e o motor é retomado na sessão principal, com ele acompanhando.
-- **[P1] Revisão de design de tudo.** Religar a lista `ui` do `.apple-sdd.json` e rodar o `apple-sdd:design-reviewer` sobre a etapa 2 integrada.
+- **[P1] Real ipatool engine (stage 2.1).** The front stopped at a block from the security classifier; by the user's decision, the screens continue with `SimulatedStoreEngine` and the engine is resumed in the main session, with him following along.
+- **[P1] Design review of everything.** Turn the `ui` list of `.apple-sdd.json` back on and run `apple-sdd:design-reviewer` over the integrated stage 2.
 
-## Motor e JIT
+## Engine and JIT
 
-- **[P1] get-task-allow para o JIT.** O motor só roda com JIT, e o JIT (StikDebug) exige `get-task-allow`. Builds de distribuição (TestFlight, notarizado PAL) não têm esse direito; só os de sideload (AltStore/SideStore, que reassinam). Para testar o motor no aparelho, instalar o `.ipa` por sideload, não pelo TestFlight.
-- **[P2] StikDebug embutido.** Por ora o JIT vem do app StikDebug separado; o StikJIT embutido (extensão helper + XPC, AGPL) fica para depois. `StikJIT.xcframework` 1.9.0 já baixado em `IPAKit/Frameworks/` (ignorado). Spec em docs/jit.md.
-- **[P2] Plataforma fixa no motor.** A ponte usa `PlatformIPhone` fixo; apps só de iPad ou de outras plataformas podem falhar. Passar a plataforma do app pela ponte.
-- **[P2] Revisão e licenças.** A trava de design está pausada (`ui: []`) na feature/engine; religar e revisar na integração. Declarar as licenças: ipatool (MIT) e Unicorn (GPLv2) embutidos.
-- **[P3] Motor no Mac e visionOS.** Hoje o `binaryTarget` só cobre iOS; o Mac tem JIT nativo e poderia rodar o motor com uma fatia `macos-arm64`.
+- **[P1] get-task-allow for JIT.** The engine only runs with JIT, and JIT (StikDebug) requires `get-task-allow`. Distribution builds (TestFlight, notarized PAL) do not have this entitlement; only sideload builds do (AltStore/SideStore, which re-sign). To test the engine on the device, install the `.ipa` by sideload, not through TestFlight.
+- **[P2] Embedded StikDebug.** For now JIT comes from the separate StikDebug app; the embedded StikJIT (helper extension + XPC, AGPL) is left for later. `StikJIT.xcframework` 1.9.0 is already downloaded in `IPAKit/Frameworks/` (ignored). Spec in docs/jit.md.
+- **[P2] Fixed platform in the engine.** The bridge uses a fixed `PlatformIPhone`; iPad-only apps or apps for other platforms may fail. Pass the app's platform through the bridge.
+- **[P2] Review and licenses.** The design gate is paused (`ui: []`) on feature/engine; turn it back on and review at integration. Declare the licenses: ipatool (MIT) and Unicorn (GPLv2) embedded.
+- **[P3] Engine on Mac and visionOS.** Today the `binaryTarget` only covers iOS; the Mac has native JIT and could run the engine with a `macos-arm64` slice.
